@@ -1,0 +1,36 @@
+@startuml
+skinparam style strictuml
+skinparam monochrome true
+
+package "View" {
+    class LivroView {
+        + mostrar_menu()
+        + obter_dados_livro(): Tuple
+        + mostrar_acervo(livros: List)
+        + mostrar_notificacao(mensagem: String)
+    }
+}
+
+package "Controller" {
+    class LivroController {
+        - model: LivroModel
+        - view: LivroView
+        + __init__(model, view)
+        + iniciar()
+        + cadastrar_novo_livro()
+        + listar_todos()
+    }
+}
+
+package "Model" {
+    class Livro {
+        + id: int
+        + titulo: String
+        + autor: String
+        + isbn: String
+    }
+}
+
+LivroController --> LivroView : "Solicita entrada / Exibe dados"
+LivroController --> Livro : "Manipula dados"
+@enduml
